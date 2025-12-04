@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Take a Quiz</h2>
+<form method="POST">
+  <div class="mb-3">
+    <label class="form-label">Your Name</label>
+    <input type="text" name="name" class="form-control" required>
+  </div>
+  <div class="mb-3">
+    <label class="form-label">Select Quiz</label>
+    <select name="quiz_type" class="form-select" required>
+      {% for quiz in quizzes %}
+        <option value="{{ quiz }}">{{ quiz }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  <button type="submit" class="btn btn-primary">Start Quiz</button>
+</form>
+{% endblock %}

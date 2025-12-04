@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Favorite Quizzes</h2>
+<form method="POST">
+  <div class="mb-3">
+    <label class="form-label">Enter Your Favorite Quiz</label>
+    <input type="text" name="favorite" class="form-control" required>
+  </div>
+  <button type="submit" class="btn btn-info">Add Favorite</button>
+</form>
+
+{% if favorites %}
+  <h3 class="mt-4">All Favorites</h3>
+  <ul class="list-group">
+    {% for fav in favorites %}
+      <li class="list-group-item">{{ fav }}</li>
+    {% endfor %}
+  </ul>
+{% endif %}
+{% endblock %}

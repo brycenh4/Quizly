@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>{{ quiz_type }}</h2>
+<form method="POST">
+  {% for q in quiz.questions %}
+    <div class="mb-3">
+      <label class="form-label">{{ q.q }}</label>
+      {% for option in q.options %}
+        <div class="form-check">
+          <input class="form-check-input" type="radio" name="q{{ loop.index0 }}" value="{{ option }}" required>
+          <label class="form-check-label">{{ option }}</label>
+        </div>
+      {% endfor %}
+    </div>
+  {% endfor %}
+  <button type="submit" class="btn btn-success">Submit</button>
+</form>
+{% endblock %}

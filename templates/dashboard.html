@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Dashboard</h2>
+{% if quizzes %}
+  <pre>{{ quizzes | tojson(indent=2) }}</pre>
+{% else %}
+  <p>No quizzes completed yet.</p>
+{% endif %}
+{% endblock %}
